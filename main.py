@@ -1,19 +1,20 @@
-"""One-line entry for the make.fun bounty "Best One Line of Python".
+"""Best One Line of Python entry for make.fun.
 
-Running this program writes the entry - a single line of Python -
-to /output/entry.txt.
+Running this program writes my entry, a single line of Python,
+into /output/entry.txt.
 """
 
-from pathlib import Path
+import os
 
-LINE = "__import__('http.server').HTTPServer(('localhost',8000), __import__('http.server').SimpleHTTPRequestHandler).serve_forever()"
+TEXT = "print([n for n in range(2, 1000) if all(n % d for d in range(2, int(n ** 0.5) + 1))])"
 
 
-def main() -> None:
-    output = Path("/output/entry.txt")
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(LINE, encoding="utf-8")
+def save_entry() -> None:
+    # The harness expects the entry at /output/entry.txt.
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(TEXT)
 
 
 if __name__ == "__main__":
-    main()
+    save_entry()
